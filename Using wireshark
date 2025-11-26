@@ -1,0 +1,67 @@
+Lab: DNS Traffic with Wireshark
+Objective
+Capture DNS traffic in Wireshark and inspect query and response details for a domain such as www.cisco.com
+Setup
+Install Wireshark from the official site for your OS and architecture.​
+
+Do not install experimental USB capture drivers if prompted.​
+
+Part 1: Capture DNS Traffic
+Open Wireshark and start capture on your active interface (Wi‑Fi or Ethernet).​
+
+Clear DNS cache:
+
+Windows: ipconfig /flushdns
+
+Linux: restart your DNS cache service (systemd‑resolved, dnsmasq, or nscd).​
+
+macOS: sudo killall -HUP mDNSResponder
+
+In a terminal or Command Prompt, run:
+
+bash
+nslookup
+www.cisco.com
+exit
+Stop the capture in Wireshark.
+
+Part 2: Analyze DNS Packets
+In Wireshark, apply display filter:
+
+text
+udp.port == 53
+Select the DNS packet with Standard query A www.cisco.com in the Info column.
+
+Ethernet (MAC addresses)
+Expand Ethernet II.
+
+Record and explain:
+
+Source MAC: __YOUR_SOURCE_MAC__
+Interface: __e.g., your PC’s NIC__
+
+Destination MAC: __YOUR_DEST_MAC__
+
+Interface: __e.g., default gateway/router__
+
+IPv4 (IP addresses)
+Expand Internet Protocol Version 4.
+
+Record and explain:
+
+Source IP: __YOUR_SOURCE_IP__
+
+Interface: __your host IP__
+
+Destination IP: __YOUR_DEST_IP__
+
+Interface: __DNS server IP (router / ISP / public DNS)__
+
+UDP (Ports)
+Expand User Datagram Protocol.
+
+Record:
+
+Source port: __EPHEMERAL_PORT__
+
+Destination port: 53 (DNS server)
